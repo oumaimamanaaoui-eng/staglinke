@@ -1,0 +1,303 @@
+/* ================================================================
+   StageLink v3 - Page d'authentification (Login / Register)
+   
+   CORRECTION : IMAGE DE FOND CLEAN SANS OVERLAY VIOLET
+   ================================================================ */
+
+/* ── Wrapper principal – plein écran avec image de fond clean ── */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+
+  /* [ISLAH] Hyydna l-gradient violet l-qas7 mn hna bach t-ban l-image clear */
+  background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1920');background-image: url('https://images.unsplash.com/photo-1431540015161-0bf868a2d407?q=80&w=1920');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ── Overlay sombre semi-transparent léger pour lisibilité ── */
+.auth-overlay {
+  position: absolute;
+  inset: 0;
+  /* [ISLAH] Hyydna l-violet w derna overlay grey khfiiif fih chwya d l-blur (flou)
+     bach l-image dyalk t-bqa bayna b alouanha w l-formulaire y-bqa nqi foq mnha */
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1;
+}
+
+/* ── Contenu centré au-dessus de l'overlay ── */
+.auth-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Texte de bienvenue au-dessus du formulaire ── */
+.auth-welcome {
+  text-align: center;
+  color: #FFFFFF;
+  margin-bottom: 32px;
+  /* Derna d-dell l l-kitaba bach t-bqa bayna qas7a foq l-image */
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+.auth-welcome-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.auth-welcome-icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  border: 1px solid rgba(255,255,255,0.4);
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.auth-welcome-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+.auth-welcome-subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* ── Carte du formulaire ── */
+.auth-card {
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 24px;
+  padding: 42px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255,255,255,0.2);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: authCardIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes authCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Titres dans la carte ── */
+.auth-card-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1A1A2E;
+  margin-bottom: 6px;
+  letter-spacing: -0.4px;
+}
+.auth-card-subtitle {
+  color: #6B7280;
+  font-size: 0.875rem;
+  margin-bottom: 28px;
+}
+
+/* ── Champs de formulaire ── */
+.auth-form-group { margin-bottom: 18px; }
+.auth-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+.auth-input-wrap { position: relative; }
+.auth-input-wrap .input-icon-left {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9CA3AF;
+  font-size: 0.9rem;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+.auth-input-wrap .input-icon-right {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9CA3AF;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.auth-input-wrap .input-icon-right:hover { color: #4B0082; }
+.auth-input-wrap input:focus + .input-icon-left,
+.auth-input-wrap:focus-within .input-icon-left { color: #4B0082; }
+
+.auth-input {
+  width: 100%;
+  background: #F9FAFB;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 11px 42px 11px 42px;
+  font-size: 0.875rem;
+  color: #1F2937;
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  transition: all 0.2s;
+}
+.auth-input:focus {
+  outline: none;
+  border-color: #4B0082;
+  background: #FEFBFF;
+  box-shadow: 0 0 0 3px rgba(75, 0, 130, 0.12);
+}
+.auth-input::placeholder { color: #9CA3AF; }
+.auth-input.has-left-icon  { padding-left: 42px; }
+.auth-input.has-right-icon { padding-right: 42px; }
+
+/* ── Bouton de connexion ── */
+.btn-auth-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #4B0082, #6B3FA0);
+  color: #FFFFFF;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-main, 'Plus Jakarta Sans', sans-serif);
+  margin-top: 8px;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(75, 0, 130, 0.35);
+  letter-spacing: 0.2px;
+}
+.btn-auth-submit:hover {
+  background: linear-gradient(135deg, #3D0073, #5A2D87);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(75, 0, 130, 0.45);
+}
+.btn-auth-submit:active { transform: translateY(0); }
+
+/* ── Séparateur ── */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: #9CA3AF;
+  font-size: 0.8rem;
+}
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #E5E7EB;
+}
+
+/* ── Lien vers register ── */
+.auth-switch-link {
+  text-align: center;
+  font-size: 0.875rem;
+  color: #6B7280;
+  margin-top: 20px;
+}
+.auth-switch-link a {
+  color: #4B0082;
+  font-weight: 700;
+}
+.auth-switch-link a:hover { color: #6B3FA0; text-decoration: underline; }
+
+/* ── Box des comptes demo ── */
+.auth-demo-box {
+  background: #F5F0FF;
+  border: 1px solid #DDD6FE;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.auth-demo-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #4B0082;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.auth-demo-item {
+  font-size: 0.8rem;
+  color: #374151;
+  margin-bottom: 3px;
+}
+.auth-demo-item span { color: #6B7280; }
+
+/* ── Onglets rôle (register) ── */
+.role-tabs {
+  display: flex;
+  gap: 8px;
+  background: #F3F4F6;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 22px;
+}
+.role-tab {
+  flex: 1;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #6B7280;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-main, sans-serif);
+}
+.role-tab.active {
+  background: #FFFFFF;
+  color: #4B0082;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+/* ── Grille 2 colonnes dans le formulaire ── */
+.auth-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ── Responsive mobile ── */
+@media (max-width: 500px) {
+  .auth-card { padding: 28px 20px; border-radius: 18px; }
+  .auth-welcome-title { font-size: 1.6rem; }
+  .auth-grid-2 { grid-template-columns: 1fr; }
+}

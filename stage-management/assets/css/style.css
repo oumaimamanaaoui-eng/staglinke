@@ -1,0 +1,367 @@
+/* ================================================================
+   StageLink v3 - Feuille de styles principale
+   Thème : Violet professionnel + Fond clair/lumineux
+   ================================================================ */
+
+/* ── Variables CSS globales ── */
+:root {
+  /* ── Palette Violet Principal ── */
+  --violet-900: #2D0057;
+  --violet-800: #3D0073;
+  --violet-700: #4B0082;   /* Indigo – couleur dominante header/footer */
+  --violet-600: #5A2D87;
+  --violet-500: #6B3FA0;
+  --violet-400: #8B5CC8;
+  --violet-300: #A97FD8;
+  --violet-200: #C9A8E8;
+  --violet-100: #EDE0F8;
+  --violet-50:  #F8F0FF;
+
+  /* ── Couleurs d'accent ── */
+  --accent-pink:   #C026D3;
+  --accent-purple: #7C3AED;
+  --accent-light:  #DDD6FE;
+
+  /* ── Surfaces et backgrounds ── */
+  --bg-body:   #F8F9FA;  /* Fond général – blanc grisé lumineux */
+  --bg-white:  #FFFFFF;
+  --bg-light:  #F3F4F6;
+  --bg-card:   #FFFFFF;
+
+  /* ── Textes ── */
+  --text-dark:    #1A1A2E;
+  --text-medium:  #4A4A6A;
+  --text-light:   #7A7A9A;
+  --text-white:   #FFFFFF;
+
+  /* ── Bordures ── */
+  --border-color:  #E2E8F0;
+  --border-violet: rgba(91, 45, 135, 0.25);
+
+  /* ── Statuts ── */
+  --success:  #10B981;
+  --warning:  #F59E0B;
+  --danger:   #EF4444;
+  --info:     #3B82F6;
+
+  /* ── Header / Footer ── */
+  --header-bg:      #4B0082;
+  --header-bg-dark: #3D0073;
+  --footer-bg:      #2D0057;
+  --sidebar-bg:     #3D0073;
+
+  /* ── Typographie ── */
+  --font-main: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+
+  /* ── Espacements et formes ── */
+  --radius-sm:  6px;
+  --radius:     12px;
+  --radius-lg:  18px;
+  --radius-xl:  24px;
+  --sidebar-w:  260px;
+  --topbar-h:   68px;
+
+  /* ── Ombres ── */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08);
+  --shadow:     0 4px 16px rgba(75, 0, 130, 0.10);
+  --shadow-lg:  0 10px 32px rgba(75, 0, 130, 0.15);
+  --shadow-violet: 0 4px 20px rgba(91, 45, 135, 0.25);
+
+  /* ── Transitions ── */
+  --tr: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reset de base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-body);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--violet-600);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover { color: var(--violet-400); }
+
+/* ── Scrollbar personnalisée ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-light); }
+::-webkit-scrollbar-thumb { background: var(--violet-300); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--violet-500); }
+
+/* ================================================================
+   BADGES
+   ================================================================ */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-main);
+  font-weight: 600;
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.3px;
+}
+.badge-pending   { background: rgba(245,158,11,0.12);  color: #B45309; border: 1px solid rgba(245,158,11,0.3); }
+.badge-accepted  { background: rgba(16,185,129,0.12);  color: #047857; border: 1px solid rgba(16,185,129,0.3); }
+.badge-rejected  { background: rgba(239,68,68,0.12);   color: #B91C1C; border: 1px solid rgba(239,68,68,0.3); }
+.badge-interview { background: rgba(124,58,237,0.12);  color: #5B21B6; border: 1px solid rgba(124,58,237,0.3); }
+.badge-type-stage { background: var(--violet-100); color: var(--violet-700); border: 1px solid var(--violet-200); }
+.badge-type-alt   { background: rgba(6,182,212,0.1);  color: #0E7490; border: 1px solid rgba(6,182,212,0.25); }
+.badge-type-cdi   { background: rgba(16,185,129,0.1); color: #047857; border: 1px solid rgba(16,185,129,0.25); }
+.badge-type-cdd   { background: rgba(245,158,11,0.1); color: #B45309; border: 1px solid rgba(245,158,11,0.25); }
+
+/* ── Skill Tags ── */
+.skill-tag {
+  display: inline-block;
+  background: var(--violet-50);
+  color: var(--violet-600);
+  border: 1px solid var(--violet-200);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin: 2px;
+}
+
+/* ================================================================
+   BOUTONS
+   ================================================================ */
+.btn-violet {
+  background: linear-gradient(135deg, var(--violet-700), var(--violet-500));
+  color: var(--text-white) !important;
+  border: none;
+  padding: 10px 24px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--tr);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-main);
+  text-decoration: none;
+  box-shadow: var(--shadow-violet);
+}
+.btn-violet:hover {
+  background: linear-gradient(135deg, var(--violet-800), var(--violet-600));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(75, 0, 130, 0.35);
+  color: var(--text-white) !important;
+}
+.btn-violet:active { transform: translateY(0); }
+
+.btn-violet-outline {
+  background: transparent;
+  color: var(--violet-700);
+  border: 2px solid var(--violet-600);
+  padding: 9px 22px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: var(--tr);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-main);
+  text-decoration: none;
+}
+.btn-violet-outline:hover {
+  background: var(--violet-700);
+  color: #fff;
+  box-shadow: var(--shadow-violet);
+}
+
+.btn-light-action {
+  background: var(--bg-white);
+  color: var(--violet-700);
+  border: 1.5px solid var(--border-color);
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: var(--tr);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-main);
+  text-decoration: none;
+}
+.btn-light-action:hover {
+  border-color: var(--violet-400);
+  color: var(--violet-700);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ================================================================
+   ALERTS (messages flash)
+   ================================================================ */
+.alert {
+  border-radius: var(--radius);
+  border: none;
+  font-size: 0.875rem;
+  padding: 14px 18px;
+  font-weight: 500;
+}
+.alert-success { background: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
+.alert-danger  { background: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+.alert-warning { background: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+.alert-info    { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+.sl-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--tr);
+  overflow: hidden;
+}
+.sl-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--border-violet);
+}
+.sl-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-color);
+  background: #FAFBFF;
+}
+.sl-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+.sl-card-link {
+  font-size: 0.82rem;
+  color: var(--violet-600);
+  font-weight: 600;
+}
+.sl-card-link:hover { color: var(--violet-400); }
+
+/* ================================================================
+   FORMULAIRES
+   ================================================================ */
+.sl-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-medium);
+  margin-bottom: 6px;
+}
+.sl-input, .sl-select, .sl-textarea {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 11px 16px;
+  font-size: 0.875rem;
+  color: var(--text-dark);
+  font-family: var(--font-main);
+  transition: var(--tr);
+}
+.sl-input:focus, .sl-select:focus, .sl-textarea:focus {
+  outline: none;
+  border-color: var(--violet-500);
+  box-shadow: 0 0 0 3px rgba(91, 45, 135, 0.15);
+  background: #FEFBFF;
+}
+.sl-input::placeholder, .sl-textarea::placeholder { color: #9CA3AF; }
+
+/* Bootstrap form-control override pour cohérence */
+.form-control, .form-select {
+  border: 1.5px solid var(--border-color) !important;
+  border-radius: var(--radius) !important;
+  font-family: var(--font-main) !important;
+  font-size: 0.875rem !important;
+  color: var(--text-dark) !important;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--violet-500) !important;
+  box-shadow: 0 0 0 3px rgba(91, 45, 135, 0.15) !important;
+}
+
+/* ================================================================
+   TABLEAUX
+   ================================================================ */
+.sl-table { width: 100%; border-collapse: collapse; }
+.sl-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--border-color);
+  background: #FAFBFF;
+}
+.sl-table td {
+  padding: 14px 16px;
+  font-size: 0.875rem;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+.sl-table tr:last-child td { border-bottom: none; }
+.sl-table tbody tr:hover td { background: var(--violet-50); }
+
+/* ================================================================
+   EMPTY STATE
+   ================================================================ */
+.empty-state { text-align: center; padding: 50px 20px; }
+.empty-state-icon { font-size: 3rem; color: var(--violet-300); margin-bottom: 16px; opacity: 0.7; }
+.empty-state-title { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+.empty-state-text  { color: var(--text-light); font-size: 0.875rem; }
+
+/* ================================================================
+   TOAST NOTIFICATIONS
+   ================================================================ */
+#toastContainer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sl-toast {
+  background: #FFFFFF;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  min-width: 280px;
+  max-width: 360px;
+  animation: toastSlideIn 0.3s ease;
+  border-left: 4px solid var(--violet-500);
+}
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
